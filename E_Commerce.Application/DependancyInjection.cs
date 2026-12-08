@@ -1,4 +1,7 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using E_Commerce.Application.Interfaces;
+using E_Commerce.Application.Mapping;
+using E_Commerce.Application.Services;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace E_Commerce.Application
 {
@@ -6,6 +9,11 @@ namespace E_Commerce.Application
     {
         public static IServiceCollection AddApplication(this IServiceCollection services ) 
         {
+            services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IBrandService, BrandService>();
+            services.AddScoped<ITypeService, TypeService>();
+            services.AddAutoMapper(m => m.AddProfile(new MappingProfile()));
+
             return services;
         }
     }

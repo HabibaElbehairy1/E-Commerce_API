@@ -1,7 +1,12 @@
-﻿using E_Commerce.Infrastructure.Data;
+﻿using E_Commerce.Application.Interfaces;
+using E_Commerce.Infrastructure.Data;
+using E_Commerce.Infrastructure.Data.Seeding;
+using E_Commerce.Infrastructure.Repositories;
+using E_Commerce.Infrastructure.UnitOfWorks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+
 
 namespace E_Commerce.Infrastructure
 {
@@ -14,6 +19,11 @@ namespace E_Commerce.Infrastructure
                 Options.UseSqlServer(config.GetConnectionString("DefaultConnection"))
                         .EnableSensitiveDataLogging();
             });
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+            services.AddScoped<IDataSeeder, ProductBrandSeeder>();
+            services.AddScoped<IDataSeeder, ProductTypeSeeder>();
+            services.AddScoped<DatabaseSeeder>();
             return services;
         }
     }
