@@ -21,7 +21,7 @@ public static class JsonSeeder
     {
         if (await dbSet.AnyAsync(ct))
             return;
-        var filePath = Path.Combine(AppContext.BaseDirectory, "Persistence", "Seeding", "Data", fileName); // catch Path file
+        var filePath = Path.Combine(AppContext.BaseDirectory, "Data", "Seeding", "Data", fileName); // catch Path file
         if (!File.Exists(filePath)) return; //check 
         await using var stream = File.OpenRead(filePath); // read file data
         var models = await JsonSerializer.DeserializeAsync<List<Tmodel>>(stream, options, ct);// convert file from Json to object data

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace E_Commerce.Domain.Entities
 {
@@ -64,5 +65,27 @@ namespace E_Commerce.Domain.Entities
 
             return new Product(id, name, description, pictureUrl, price, productBrandId, productTypeId);
         }
+
+        public void Update(
+            string name,
+            string description,
+            decimal price)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Product Name");
+
+            if (string.IsNullOrWhiteSpace(description))
+                throw new ArgumentException("Product Description");
+
+            if (price <= 0)
+                throw new ArgumentException("Product Price");
+
+            Name = name;
+            Description = description;
+            Price = price;
+
+            MarkAsUpdated();
+        }
+
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using E_Commerce.Application.Common;
 using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.DTOs.Types;
 using E_Commerce.Application.Interfaces;
@@ -20,12 +21,12 @@ namespace E_Commerce.Application.Services
             _mapper = mapper;
         }
 
-        public async Task<IReadOnlyList<GetAllTypesResponse>> GetAllTypesAsync(CancellationToken ct = default)
+        public async Task<Result<IReadOnlyList<GetAllTypesResponse>>> GetAllTypesAsync(CancellationToken ct = default)
         {
             var repository = _unitOfWork.GetRepository<ProductType>();
             var types = await repository.GetAllAsync(ct);
             var result = _mapper.Map<IReadOnlyList<GetAllTypesResponse>>(types);
-            return result;
+            return Result.Success(result);
         }
     }
 }
