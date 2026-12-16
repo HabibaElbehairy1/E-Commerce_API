@@ -2,6 +2,7 @@
 using E_Commerce.Application.Common;
 using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.Interfaces;
+using E_Commerce.Application.Specifications;
 using E_Commerce.Application.Specifications.Products;
 using E_Commerce.Domain.Entities;
 using System;
@@ -23,11 +24,11 @@ namespace E_Commerce.Application.Services
             _imageService = imageService;
         }
 
-        public async Task<Result<IReadOnlyList<GetAllProductsResponse>>> GetAllProductsAsync(CancellationToken ct = default)
+        public async Task<Result<IReadOnlyList<GetAllProductsResponse>>> GetAllProductsAsync(ProductFilterParams filter, CancellationToken ct = default)
         {
             var repository = _unitOfWork.GetRepository<Product>();
-            var specification = new ProductsWithDetailsSpecification();
-            var products = await repository.GetAllWithSpecAsync(specification ,ct);
+            var specification = new ProductsFilterSpecification(filter);
+            var products = await repository.GetAllWithSpecAsync(specification,ct);
             var result = _mapper.Map<IReadOnlyList<GetAllProductsResponse>>(products);
             return Result.Success(result); 
         }

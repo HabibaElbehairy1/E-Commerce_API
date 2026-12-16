@@ -1,6 +1,7 @@
 ﻿using E_Commerce.API.Models;
 using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.Interfaces;
+using E_Commerce.Application.Specifications;
 using E_Commerce.Domain.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -19,9 +20,9 @@ namespace E_Commerce.API.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllProducts(CancellationToken ct)
+        public async Task<IActionResult> GetAllProducts([FromQuery] ProductFilterParams filter, CancellationToken ct)
         {
-            var products = await _productService.GetAllProductsAsync(ct);
+            var products = await _productService.GetAllProductsAsync(filter,ct);
 
             return HandleResult(products);
         }
