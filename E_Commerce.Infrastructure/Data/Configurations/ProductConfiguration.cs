@@ -33,17 +33,16 @@ namespace E_Commerce.Infrastructure.Data.Configurations
 
 
             builder.HasOne(p => p.ProductBrand)
-                .WithMany()
+                .WithMany(b => b.Products)
                 .HasForeignKey(p => p.ProductBrandId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-
             builder.HasOne(p => p.ProductType)
-                .WithMany()
+                .WithMany(t => t.Products)
                 .HasForeignKey(p => p.ProductTypeId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-           
+
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using E_Commerce.Application.DTOs.Products;
+﻿using E_Commerce.API.Models;
+using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.Interfaces;
 using E_Commerce.Domain.Entities;
 using Microsoft.AspNetCore.Http;
@@ -16,6 +17,7 @@ namespace E_Commerce.API.Controllers
         {
             _productService = productService;
         }
+
         [HttpGet]
         public async Task<IActionResult> GetAllProducts(CancellationToken ct)
         {
@@ -23,6 +25,8 @@ namespace E_Commerce.API.Controllers
 
             return HandleResult(products);
         }
+
+
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetProduct(Guid id, CancellationToken ct)
         {
@@ -30,19 +34,41 @@ namespace E_Commerce.API.Controllers
 
             return HandleResult(product);
         }
-        [HttpPost]
-        public async Task<IActionResult> CreateProduct(CreateProductRequest request, CancellationToken ct) 
-        {
-            var product = await _productService.CreateProductAsync(request, ct);
-            return HandleResult(product);
 
+
+        [HttpPost]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> CreateProduct([FromForm] CreateProductFormRequest request , CancellationToken ct)
+        {
+            await using var imageStream = request.Picture.OpenReadStream();
+
+            var productRequest = new CreateProductRequest(
+                request.Name,
+                request.Description,
+                request.Price,
+                request.BrandId,
+                request.TypeId
+            );
+
+            var result = await _productService.CreateProductAsync(
+                productRequest,
+                imageStream,
+                Path.GetExtension(request.Picture.FileName),
+                request.Picture.Length,ct
+            );
+
+            return HandleResult(result);
         }
+
+
         [HttpPut]
         public async Task<IActionResult> UpdateProduct(Guid id, UpdateProductRequest request, CancellationToken ct)
         {
             var product = await _productService.UpdateProductAsync(id, request, ct);
             return HandleResult(product);
         }
+
+
         [HttpDelete]
         public async Task<IActionResult> DeleteProduct(Guid id, CancellationToken ct)
         {

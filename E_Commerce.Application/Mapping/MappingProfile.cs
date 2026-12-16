@@ -14,23 +14,23 @@ namespace E_Commerce.Application.Mapping
         public MappingProfile()
         {
 
-        //product
-            CreateMap<Product,GetAllProductsResponse>()
-               .ForMember(
-                dest => dest.ProductType,
-                opt => opt.MapFrom(src => src.ProductType.Name))
-               .ForMember(
-                dest => dest.ProductBrand,
-                opt => opt.MapFrom(src => src.ProductBrand.Name));
+            //product
+            CreateMap<Product, GetAllProductsResponse>()
+                .ForCtorParam(
+                    "ProductType",
+                    opt => opt.MapFrom(src => src.ProductType.Name))
+                .ForCtorParam(
+                    "ProductBrand",
+                    opt => opt.MapFrom(src => src.ProductBrand.Name));
 
 
             CreateMap<Product, GetProductByIdResponse>()
-               .ForMember(
-                dest => dest.ProductType,
-                opt => opt.MapFrom(src => src.ProductType.Name))
-               .ForMember(
-                dest => dest.ProductBrand,
-                opt => opt.MapFrom(src => src.ProductBrand.Name));
+               .ForCtorParam(
+                    "ProductType",
+                    opt => opt.MapFrom(src => src.ProductType.Name))
+                .ForCtorParam(
+                    "ProductBrand",
+                    opt => opt.MapFrom(src => src.ProductBrand.Name));
 
             CreateMap<ProductBrand, GetAllBrandsResponse>();
             CreateMap<ProductType, GetAllTypesResponse>();

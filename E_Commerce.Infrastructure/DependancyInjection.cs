@@ -2,6 +2,7 @@
 using E_Commerce.Infrastructure.Data;
 using E_Commerce.Infrastructure.Data.Seeding;
 using E_Commerce.Infrastructure.Repositories;
+using E_Commerce.Infrastructure.Services;
 using E_Commerce.Infrastructure.UnitOfWorks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -23,6 +24,7 @@ namespace E_Commerce.Infrastructure
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<IDataSeeder, ProductBrandSeeder>();
             services.AddScoped<IDataSeeder, ProductTypeSeeder>();
+            services.AddScoped<IImageService, ImageService>();
             services.AddScoped<DatabaseSeeder>();
             return services;
         }

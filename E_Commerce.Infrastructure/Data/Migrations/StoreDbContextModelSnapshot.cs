@@ -22,7 +22,7 @@ namespace E_Commerce.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("E_Commerce.Domain.Entities.Products.Product", b =>
+            modelBuilder.Entity("E_Commerce.Domain.Entities.Product", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -55,13 +55,7 @@ namespace E_Commerce.Infrastructure.Migrations
                     b.Property<Guid>("ProductBrandId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("ProductBrandId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid>("ProductTypeId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("ProductTypeId1")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset?>("UpdatedAt")
@@ -71,16 +65,12 @@ namespace E_Commerce.Infrastructure.Migrations
 
                     b.HasIndex("ProductBrandId");
 
-                    b.HasIndex("ProductBrandId1");
-
                     b.HasIndex("ProductTypeId");
-
-                    b.HasIndex("ProductTypeId1");
 
                     b.ToTable("Products", (string)null);
                 });
 
-            modelBuilder.Entity("E_Commerce.Domain.Entities.Products.ProductBrand", b =>
+            modelBuilder.Entity("E_Commerce.Domain.Entities.ProductBrand", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -108,7 +98,7 @@ namespace E_Commerce.Infrastructure.Migrations
                     b.ToTable("Brands");
                 });
 
-            modelBuilder.Entity("E_Commerce.Domain.Entities.Products.ProductType", b =>
+            modelBuilder.Entity("E_Commerce.Domain.Entities.ProductType", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -136,39 +126,31 @@ namespace E_Commerce.Infrastructure.Migrations
                     b.ToTable("Types");
                 });
 
-            modelBuilder.Entity("E_Commerce.Domain.Entities.Products.Product", b =>
+            modelBuilder.Entity("E_Commerce.Domain.Entities.Product", b =>
                 {
-                    b.HasOne("E_Commerce.Domain.Entities.Products.ProductBrand", "ProductBrand")
-                        .WithMany()
+                    b.HasOne("E_Commerce.Domain.Entities.ProductBrand", "ProductBrand")
+                        .WithMany("Products")
                         .HasForeignKey("ProductBrandId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("E_Commerce.Domain.Entities.Products.ProductBrand", null)
+                    b.HasOne("E_Commerce.Domain.Entities.ProductType", "ProductType")
                         .WithMany("Products")
-                        .HasForeignKey("ProductBrandId1");
-
-                    b.HasOne("E_Commerce.Domain.Entities.Products.ProductType", "ProductType")
-                        .WithMany()
                         .HasForeignKey("ProductTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("E_Commerce.Domain.Entities.Products.ProductType", null)
-                        .WithMany("Products")
-                        .HasForeignKey("ProductTypeId1");
 
                     b.Navigation("ProductBrand");
 
                     b.Navigation("ProductType");
                 });
 
-            modelBuilder.Entity("E_Commerce.Domain.Entities.Products.ProductBrand", b =>
+            modelBuilder.Entity("E_Commerce.Domain.Entities.ProductBrand", b =>
                 {
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("E_Commerce.Domain.Entities.Products.ProductType", b =>
+            modelBuilder.Entity("E_Commerce.Domain.Entities.ProductType", b =>
                 {
                     b.Navigation("Products");
                 });

@@ -10,7 +10,7 @@ namespace E_Commerce.Application.Interfaces
     {
         Task<Result<IReadOnlyList<GetAllProductsResponse>>> GetAllProductsAsync(CancellationToken ct = default);
         Task<Result<GetProductByIdResponse?>> GetProductByIdAsync(Guid id, CancellationToken ct = default);
-        Task<Result> CreateProductAsync(CreateProductRequest request, CancellationToken ct = default);
+        Task<Result> CreateProductAsync(CreateProductRequest request , Stream imageStream , string fileExtension , long fileLength , CancellationToken ct = default);
         Task<Result> UpdateProductAsync(Guid id,UpdateProductRequest request, CancellationToken ct = default);
         Task<Result> DeleteProductAsync(Guid id , CancellationToken ct = default);
 
