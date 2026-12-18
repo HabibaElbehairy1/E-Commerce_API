@@ -13,6 +13,12 @@ namespace E_Commerce.Application.Specifications.Products
         {
             AddInclude(p => p.ProductBrand);
             AddInclude(p => p.ProductType);
+            ApplySorting(filter.Sort);
+
+            ApplyPaging(
+                (filter.PageIndex - 1) * filter.PageSize,
+                filter.PageSize
+            );
         }
 
         private static Expression<Func<Product, bool>> BuildCriteria(
@@ -34,6 +40,31 @@ namespace E_Commerce.Application.Specifications.Products
                 (!maxPrice.HasValue || p.Price <= maxPrice.Value) &&
 
                 (string.IsNullOrEmpty(search) || p.Name.Contains(search));
+        }
+        private void ApplySorting(string? sort)
+        {
+            switch (sort?.ToLower())
+            {
+                case "priceasc":
+                    ApplyOrderBy(p => p.Price);
+                    break;
+
+                case "pricedesc":
+                    ApplyOrderByDescending(p => p.Price);
+                    break;
+
+                case "nameasc":
+                    ApplyOrderBy(p => p.Name);
+                    break;
+
+                case "namedesc":
+                    ApplyOrderByDescending(p => p.Name);
+                    break;
+
+                default:
+                    ApplyOrderBy(p => p.CreatedAt);
+                    break;
+            }
         }
     }
 }

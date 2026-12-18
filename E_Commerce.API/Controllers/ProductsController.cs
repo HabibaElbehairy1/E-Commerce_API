@@ -2,8 +2,6 @@
 using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.Interfaces;
 using E_Commerce.Application.Specifications;
-using E_Commerce.Domain.Entities;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace E_Commerce.API.Controllers
