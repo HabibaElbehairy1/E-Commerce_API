@@ -12,6 +12,7 @@ namespace E_Commerce.Application
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IBrandService, BrandService>();
             services.AddScoped<ITypeService, TypeService>();
+            services.AddScoped<IBasketService, BasketService>();
             services.AddAutoMapper(m => m.AddProfile(new MappingProfile()));
 
             return services;
