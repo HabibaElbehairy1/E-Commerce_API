@@ -10,7 +10,7 @@ A backend e-commerce solution covering product catalog management, authenticatio
   <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&amp;logo=dotnet&amp;logoColor=white" alt=".NET 10" /></a>
   <a href="https://learn.microsoft.com/aspnet/core"><img src="https://img.shields.io/badge/ASP.NET_Core-Web_API-512BD4?style=for-the-badge&amp;logo=dotnet&amp;logoColor=white" alt="ASP.NET Core Web API" /></a>
   <a href="https://learn.microsoft.com/ef/core/"><img src="https://img.shields.io/badge/Entity_Framework_Core-10-6B46C1?style=for-the-badge&amp;logo=nuget&amp;logoColor=white" alt="Entity Framework Core" /></a>
-  <a href="https://www.microsoft.com/sql-server"><img src="https://img.shields.io/badge/SQL_Server-Database-CC2927?style=for-the-badge&amp;logo=microsoftsqlserver&amp;logoColor=white" alt="SQL Server" /></a>
+  <a href="https://www.microsoft.com/sql-server"><img src="https://img.shields.io/badge/SQL_Server-Database-CC2927?style=for-the-badge&amp;logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAQAAADYBBcfAAACjUlEQVR42o2UWUiUYRSGn%2B9nnNQpI7FCJkttRLCVosYW2iESwaQugiwtmxaCoC4qIosW2iSDqIy8sMiKIkuKIIgowezGiFBntD0CyQjLRrFcervIQsx%2FnHP1wTkP53znvLyGfiGLWQxhhCkn%2FJBTG5SvONACJYauNX2wCezHzxcsLLpJMLtCgVafdzIfqWAsVygDhmlUmB1By5lKEh2kc5ePTGKH6QoLBGWTwmVa2ISbJlKJRjznMbVGIUHQRtw4OMYy7tHBCqJJAaYToMQEQoGRvKeC27hwMY1zuBhqqkCTKaSdnea1DQjazR0yKeAb2aZGxznAYtL4TpAo5vPAXLK75kZF6JBuaYkqdV9%2BndRsUJROy4A2a5Md6FOB3DqoRJ3VB73QXACdUnJvPkOzwTEAmU41C0lhHT9YRSPn1cYUbjJUuYykhc%2F0DADKSYDV9LABD2PMU1kUUYzFM2qoMi%2F%2F1v3fcSVOfvIKwziaVIyXq%2FhM3WAyj9c57VOctuiRXsinWJUPrlUUQS7vCFJEJPfIo5WEgQ7WD5TFBfKZyRTemFN089bcwJA6CCgHF%2FGQST3H8WspcXRrNbHY%2FK53OXKxhir8BEk2AQI6QBbNlJo2u3NbABrNDHOeajwcpUQ%2BleLlOl0kAb%2FsNxmtrQBK1Hs1qFDzZKlMEaBxylOZ%2Fai7eKkcYrCoxclR06K51IIycdJKvX3HJ%2FIAaK9ilKa78qpSR7Rd8aDd8tqDZ3QYlKHxILf26Ksatbg3d02W%2FagFPFQ7dUzUIjqpIJX1zNFamnHw2vwKJbRhKlH1HyfVIcWDkpSjLJ2wd9d%2FglIa%2BUTxDgd%2BYvhEpenUNnM6PHs0TGYmw%2BkkSBBDg6m1A38Ds2kgNOsIRoEAAAAASUVORK5CYII%3D&amp;logoColor=white" alt="SQL Server" /></a>
 </p>
 <p>
   <a href="https://redis.io/"><img src="https://img.shields.io/badge/Redis-Caching-DC382D?style=for-the-badge&amp;logo=redis&amp;logoColor=white" alt="Redis" /></a>
@@ -421,5 +421,7 @@ The actual port is shown in the application output.
 **Built with C# and ASP.NET Core**
 
 ⭐ Feel free to explore the repository and its implementation.
+
+</div>
 
 </div>
