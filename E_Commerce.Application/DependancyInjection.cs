@@ -1,4 +1,5 @@
-﻿using E_Commerce.Application.Interfaces;
+﻿using E_Commerce.Application.Authentication;
+using E_Commerce.Application.Interfaces;
 using E_Commerce.Application.Mapping;
 using E_Commerce.Application.Services;
 using Microsoft.Extensions.DependencyInjection;

@@ -1,9 +1,13 @@
-﻿using E_Commerce.Application.Interfaces;
+﻿using E_Commerce.Application.Authentication;
+using E_Commerce.Application.Interfaces;
+using E_Commerce.Domain.Entities.Users;
 using E_Commerce.Infrastructure.Data;
 using E_Commerce.Infrastructure.Data.Seeding;
 using E_Commerce.Infrastructure.Repositories;
 using E_Commerce.Infrastructure.Services;
 using E_Commerce.Infrastructure.UnitOfWorks;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -26,15 +30,31 @@ namespace E_Commerce.Infrastructure
             ?? throw new InvalidOperationException(
                 "Redis connection string is missing.");
 
+            services.Configure<JwtOptions>(config.GetSection("JwtOptions"));
             services.AddSingleton<IConnectionMultiplexer>(
                 _ => ConnectionMultiplexer.Connect(redisConnection));
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IBasketRepository, BasketRepository>();
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+            services.AddScoped<ITokenService, TokenService>();
             services.AddScoped<IDataSeeder, ProductBrandSeeder>();
             services.AddScoped<IDataSeeder, ProductTypeSeeder>();
             services.AddScoped<IImageService, ImageService>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
             services.AddScoped<DatabaseSeeder>();
+            services
+                    .AddIdentityCore<ApplicationUser>(options =>
+                    {
+                        options.User.RequireUniqueEmail = true;
+
+                        options.Password.RequiredLength = 8;
+                        options.Password.RequireDigit = true;
+                        options.Password.RequireUppercase = true;
+                        options.Password.RequireLowercase = true;
+                        options.Password.RequireNonAlphanumeric = false;
+                    })
+                    .AddRoles<IdentityRole>()
+                    .AddEntityFrameworkStores<StoreDbContext>();
             return services;
         }
     }
