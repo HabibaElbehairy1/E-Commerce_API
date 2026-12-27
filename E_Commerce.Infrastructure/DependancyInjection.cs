@@ -31,10 +31,13 @@ namespace E_Commerce.Infrastructure
                 "Redis connection string is missing.");
 
             services.Configure<JwtOptions>(config.GetSection("JwtOptions"));
+            services.Configure<StripeOptions>(config.GetSection("Stripe"));
             services.AddSingleton<IConnectionMultiplexer>(
                 _ => ConnectionMultiplexer.Connect(redisConnection));
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IBasketRepository, BasketRepository>();
+            services.AddScoped<IOrderRepository, OrderRepository>();
+            services.AddScoped<IPaymentService, PaymentService>();
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<ITokenService, TokenService>();
             services.AddScoped<IDataSeeder, ProductBrandSeeder>();
