@@ -7,16 +7,16 @@
 A backend e-commerce solution covering product catalog management, authentication, Redis-powered baskets, order processing, and Stripe payment integration — structured with a layered architecture.
 
 <p>
-  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 10" /></a>
-  <a href="https://learn.microsoft.com/aspnet/core"><img src="https://img.shields.io/badge/ASP.NET_Core-Web_API-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="ASP.NET Core Web API" /></a>
-  <a href="https://learn.microsoft.com/ef/core/"><img src="https://img.shields.io/badge/Entity_Framework_Core-10-6B46C1?style=for-the-badge&logo=nuget&logoColor=white" alt="Entity Framework Core" /></a>
-  <a href="https://www.microsoft.com/sql-server"><img src="https://img.shields.io/badge/SQL_Server-Database-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server" /></a>
+  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&amp;logo=dotnet&amp;logoColor=white" alt=".NET 10" /></a>
+  <a href="https://learn.microsoft.com/aspnet/core"><img src="https://img.shields.io/badge/ASP.NET_Core-Web_API-512BD4?style=for-the-badge&amp;logo=dotnet&amp;logoColor=white" alt="ASP.NET Core Web API" /></a>
+  <a href="https://learn.microsoft.com/ef/core/"><img src="https://img.shields.io/badge/Entity_Framework_Core-10-6B46C1?style=for-the-badge&amp;logo=nuget&amp;logoColor=white" alt="Entity Framework Core" /></a>
+  <a href="https://www.microsoft.com/sql-server"><img src="https://img.shields.io/badge/SQL_Server-Database-CC2927?style=for-the-badge&amp;logo=microsoftsqlserver&amp;logoColor=white" alt="SQL Server" /></a>
 </p>
 <p>
-  <a href="https://redis.io/"><img src="https://img.shields.io/badge/Redis-Caching-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" /></a>
-  <a href="https://stripe.com/"><img src="https://img.shields.io/badge/Stripe-Payments-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe" /></a>
-  <a href="https://jwt.io/"><img src="https://img.shields.io/badge/JWT-Authentication-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" /></a>
-  <a href="https://swagger.io/"><img src="https://img.shields.io/badge/Swagger-API_Docs-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="Swagger" /></a>
+  <a href="https://redis.io/"><img src="https://img.shields.io/badge/Redis-Caching-DC382D?style=for-the-badge&amp;logo=redis&amp;logoColor=white" alt="Redis" /></a>
+  <a href="https://stripe.com/"><img src="https://img.shields.io/badge/Stripe-Payments-635BFF?style=for-the-badge&amp;logo=stripe&amp;logoColor=white" alt="Stripe" /></a>
+  <a href="https://jwt.io/"><img src="https://img.shields.io/badge/JWT-Authentication-000000?style=for-the-badge&amp;logo=jsonwebtokens&amp;logoColor=white" alt="JWT" /></a>
+  <a href="https://swagger.io/"><img src="https://img.shields.io/badge/Swagger-API_Docs-85EA2D?style=for-the-badge&amp;logo=swagger&amp;logoColor=black" alt="Swagger" /></a>
 </p>
 
 [Explore the API](#-api-endpoints) · [Architecture](#-architecture) · [Getting Started](#-getting-started)
@@ -409,7 +409,7 @@ The actual port is shown in the application output.
 **Junior Backend .NET Developer**
 
 <a href="https://github.com/HabibaElbehairy1">
-  <img src="https://img.shields.io/badge/GitHub-HabibaElbehairy1-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
+  <img src="https://img.shields.io/badge/GitHub-HabibaElbehairy1-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub Profile" />
 </a>
 
 </div>
